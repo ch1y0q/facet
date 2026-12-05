@@ -16,6 +16,9 @@ All notable changes to Facet are documented in this file.
 
 ### Fixed
 
+- **Local installs and readiness checks report actionable status.** The installer verifies the same virtual environment it used for dependencies and explains the headless OpenCV package check. CPU installs get CPU diagnostics, and `/ready` reports an unpopulated vector index separately from a failure.
+- **Watch mode catches up during continuous imports and after failures.** Settled paths can trigger a scan after four quiet-period intervals, and failed change-triggered scans retry even when no new file events arrive.
+- **The gallery opens when the browser blocks local storage.** Display settings can still be changed for the current tab.
 - **The scan dialog's technical log stops filling with progress-bar fragments.** A scan, recompute or other job started from the viewer drew a terminal progress bar into the log the dialog shows, so every redraw (`Multi-pass processing: 0%| | 0/22 ...`) and the blank padding that cleared it landed there as a line of its own. Jobs the viewer starts no longer draw the bar; the dialog's own progress comes from the structured events it already read.
 - **The scan log stops telling you to run pip for MediaPipe.** Without the optional MediaPipe package, every scan logged a warning ending in a `pip install` command, which an install like the macOS app can't follow. A missing package is now one plain note pointing to the face docs; a MediaPipe that is installed but fails to load still warns.
 - **An empty gallery follows a scan that is already running.** Opening the gallery on an empty library while a scan runs — the first scan, or one started from another tab or the macOS app's menu bar — used to show "No photos found" until a manual reload. It now opens the scan's progress dialog, and the grid fills in when the scan finishes.
